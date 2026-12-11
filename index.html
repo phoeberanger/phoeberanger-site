@@ -469,19 +469,29 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
     if(!counted&&window.goatcounter&&window.goatcounter.count){counted=true;window.goatcounter.count({path:'scoring-model-used',title:'Used the scoring model',event:true})}
   })});
 
-  // Live GitHub signals. Each one appears only when it helps:
-  // the commit line only if the last commit is under 30 days old, the CI chip only if the last run passed.
+  // Live GitHub signals. Each one appears only when it helps.
+  // Hero: the most recent push to any public repo, skipping this site's own repos,
+  // so editing the portfolio never counts as engineering activity. Hidden if older than 30 days.
+  // JLF section: last commit and CI result for jlf-platform only.
   function ago(d){var s=(Date.now()-d)/1000,u=[[86400*7,'week'],[86400,'day'],[3600,'hour'],[60,'minute']];
     for(var i=0;i<u.length;i++){var n=Math.floor(s/u[i][0]);if(n>=1)return n+' '+u[i][1]+(n>1?'s':'')+' ago'}return 'just now'}
+  var MONTH=30*86400000, SKIP=['phoeberanger-site','phoeberanger'];
   var GH='https://api.github.com/repos/phoeberanger/jlf-platform';
+  function json(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
   if(window.fetch){
-    fetch(GH+'/commits?per_page=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-      if(!j[0])return;var when=new Date(j[0].commit.committer.date);
-      if(Date.now()-when>30*86400000)return;
-      var a=document.querySelector('[data-live]');a.querySelector('[data-live-text]').textContent='Last commit '+ago(when);a.hidden=false;
+    json('https://api.github.com/users/phoeberanger/repos?sort=pushed&per_page=20').then(function(repos){
+      var latest=repos.filter(function(r){return !r.fork&&!r.archived&&SKIP.indexOf(r.name)<0})[0];
+      if(!latest)return;var when=new Date(latest.pushed_at);if(Date.now()-when>MONTH)return;
+      var a=document.querySelector('[data-live]');
+      a.href=latest.html_url+'/commits';
+      a.querySelector('[data-live-text]').textContent='Last commit '+ago(when)+' · '+latest.name;
+      a.hidden=false;
+    }).catch(function(){});
+    json(GH+'/commits?per_page=1').then(function(j){
+      if(!j[0])return;var when=new Date(j[0].commit.committer.date);if(Date.now()-when>MONTH)return;
       var c=document.querySelector('[data-commit]');c.textContent='Last commit '+ago(when);c.hidden=false;
     }).catch(function(){});
-    fetch(GH+'/actions/runs?branch=main&per_page=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    json(GH+'/actions/runs?branch=main&per_page=1').then(function(j){
       var run=j.workflow_runs&&j.workflow_runs[0];if(run&&run.conclusion==='success')document.querySelector('[data-ci]').hidden=false;
     }).catch(function(){});
   }
