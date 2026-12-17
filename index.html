@@ -55,12 +55,12 @@ img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .eyebrow{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
 h1,h2,h3{margin:0;letter-spacing:-.025em}
-h2{font-size:clamp(32px,4.5vw,48px);line-height:1.08;font-weight:800}
+h2{font-size:clamp(34px,4.8vw,52px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
 h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
 .lead{font-size:19px;color:var(--muted);max-width:640px;margin:18px 0 0}
-section{padding:104px 0;border-top:1px solid var(--line)}
+section{padding:140px 0;border-top:1px solid var(--line)}
 
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--ink);transition:transform .25s ease,box-shadow .25s ease,background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--ink);transition:transform .25s ease,box-shadow .25s ease,background .3s,color .3s}
 .btn.dark{background:var(--ink);color:var(--on-ink)}
 .btn.light{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--shadow)}
@@ -79,7 +79,7 @@ nav a{position:relative;color:var(--muted);text-decoration:none;padding:6px 0}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 nav a:hover,nav a.active{color:var(--ink)}
 nav a:hover::after,nav a.active::after{transform:scaleX(1)}
-.resume{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:8px;background:var(--ink);color:var(--on-ink);transition:transform .2s}
+.resume{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--on-ink);transition:transform .2s}
 .resume:hover{transform:translateY(-1px)}
 .theme{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
 .theme:hover{border-color:var(--line-strong);transform:rotate(-12deg)}
@@ -99,7 +99,7 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1)}
 .hero{position:relative;z-index:2;padding-top:72px;padding-bottom:112px;width:100%}
 .hero>div{max-width:620px}
 .hero .tag{font:500 14px/1.5 var(--mono);color:var(--accent);margin:0 0 22px}
-.hero h1{font-size:clamp(52px,7vw,92px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.hero h1{font-size:clamp(56px,8vw,112px);line-height:.95;font-weight:500;letter-spacing:-.045em}
 .hero .lead{font-size:clamp(20px,2.2vw,24px);color:var(--body);max-width:520px;margin-top:24px}
 .live{display:inline-flex;align-items:center;gap:10px;font:400 13px var(--mono);color:var(--muted);text-decoration:none}
 .dot{width:8px;height:8px;border-radius:50%;background:#2EA66D;box-shadow:0 0 0 0 rgba(46,166,109,.6);animation:pulse 2s infinite}
@@ -193,6 +193,21 @@ input[type=range]{width:100%;accent-color:var(--accent);height:24px;cursor:point
 .copy:hover{color:var(--ink);border-color:var(--line-strong)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
 
+
+/* preview: pill arrow, live clock, manifesto, grain, selection */
+.btn.dark svg{width:28px;height:28px;padding:7px;margin-right:-12px;border-radius:50%;background:var(--on-ink);color:var(--ink)}
+.btn.dark:hover svg{transform:translateX(2px) rotate(-45deg)}
+.btn:active{transform:scale(.97)}
+.manifesto{padding:160px 0}
+.mf{margin:0;max-width:17ch;font-size:clamp(38px,6.4vw,88px);line-height:1.02;font-weight:500;letter-spacing:-.04em}
+.mf .w{color:var(--line-strong);transition:color .35s cubic-bezier(.4,0,.2,1)}
+.mf .w.lit{color:var(--ink)}
+.mf-by{margin:28px 0 0;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+@media (max-width:900px){.manifesto{padding:96px 0}}
+@media (prefers-reduced-motion:reduce){.mf .w{color:var(--ink)!important}}
+
 /* motion */
 .in{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) forwards}
 @keyframes up{to{opacity:1;transform:none}}
@@ -272,6 +287,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
       </div>
     </div>
   </div>
+
+  <section class="manifesto" aria-label="How I work">
+    <div class="wrap">
+      <p class="mf" data-mf>I build with the person behind the numbers in mind.</p>
+      <p class="mf-by reveal">The one who needs to trust them</p>
+    </div>
+  </section>
 
   <section id="about">
     <div class="wrap split">
@@ -494,6 +516,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
     json(GH+'/actions/runs?branch=main&per_page=1').then(function(j){
       var run=j.workflow_runs&&j.workflow_runs[0];if(run&&run.conclusion==='success')document.querySelector('[data-ci]').hidden=false;
     }).catch(function(){});
+  }
+
+  // Manifesto: each word fills from grey to ink as the line scrolls through the screen
+  var mf=document.querySelector('[data-mf]');
+  if(mf){
+    var words=mf.textContent.trim().split(/\s+/);
+    mf.textContent='';
+    words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.textContent=w;mf.appendChild(s);if(i<words.length-1)mf.appendChild(document.createTextNode(' '))});
+    var spans=mf.querySelectorAll('.w'),ticking=false;
+    function fill(){
+      ticking=false;var r=mf.getBoundingClientRect(),vh=window.innerHeight;
+      var p=reduce?1:Math.min(Math.max((vh*0.85-r.top)/(vh*0.55),0),1);
+      var n=Math.round(p*spans.length);
+      spans.forEach(function(s,i){s.classList.toggle('lit',i<n)});
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(fill)}},{passive:true});
+    window.addEventListener('resize',fill);fill();
   }
 
   // Stagger, reveal, count up
